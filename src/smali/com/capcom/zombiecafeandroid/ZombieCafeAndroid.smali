@@ -5557,7 +5557,7 @@
 
     move-result-object v1
 
-    invoke-virtual {v1}, Landroid/view/Display;->getWidth()I
+    invoke-static {v1}, Lcom/capcom/zombiecafeandroid/WindowCompat;->realWidth(Landroid/view/Display;)I
 
     move-result v2
 

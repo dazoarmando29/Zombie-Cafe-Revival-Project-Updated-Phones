@@ -34,7 +34,7 @@
 
     sget-object v0, Lcom/capcom/zombiecafeandroid/ZombieCafeAndroid;->mDisplay:Landroid/view/Display;
 
-    invoke-virtual {v0}, Landroid/view/Display;->getWidth()I
+    invoke-static {v0}, Lcom/capcom/zombiecafeandroid/WindowCompat;->realWidth(Landroid/view/Display;)I
 
     move-result v0
 
@@ -72,7 +72,7 @@
     :cond_0
     sget-object v0, Lcom/capcom/zombiecafeandroid/ZombieCafeAndroid;->mDisplay:Landroid/view/Display;
 
-    invoke-virtual {v0}, Landroid/view/Display;->getWidth()I
+    invoke-static {v0}, Lcom/capcom/zombiecafeandroid/WindowCompat;->realWidth(Landroid/view/Display;)I
 
     move-result v0
 
@@ -80,7 +80,7 @@
 
     sget-object v0, Lcom/capcom/zombiecafeandroid/ZombieCafeAndroid;->mDisplay:Landroid/view/Display;
 
-    invoke-virtual {v0}, Landroid/view/Display;->getHeight()I
+    invoke-static {v0}, Lcom/capcom/zombiecafeandroid/WindowCompat;->realHeight(Landroid/view/Display;)I
 
     move-result v0
 

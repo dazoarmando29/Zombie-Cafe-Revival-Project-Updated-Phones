@@ -44,6 +44,7 @@
     invoke-virtual {p0, v0, v1}, Landroid/view/Window;->setLayout(II)V
 
 
+
     :after_immersive
     # LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES = 1, API 27+
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
@@ -65,3 +66,59 @@
     :end
     return-void
 .end method
+
+
+.method public static realWidth(Landroid/view/Display;)I
+    .locals 2
+
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x11
+
+    if-lt v0, v1, :fallback
+
+    new-instance v0, Landroid/graphics/Point;
+
+    invoke-direct {v0}, Landroid/graphics/Point;-><init>()V
+
+    invoke-virtual {p0, v0}, Landroid/view/Display;->getRealSize(Landroid/graphics/Point;)V
+
+    iget v0, v0, Landroid/graphics/Point;->x:I
+
+    return v0
+
+    :fallback
+    invoke-virtual {p0}, Landroid/view/Display;->getWidth()I
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public static realHeight(Landroid/view/Display;)I
+    .locals 2
+
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x11
+
+    if-lt v0, v1, :fallback
+
+    new-instance v0, Landroid/graphics/Point;
+
+    invoke-direct {v0}, Landroid/graphics/Point;-><init>()V
+
+    invoke-virtual {p0, v0}, Landroid/view/Display;->getRealSize(Landroid/graphics/Point;)V
+
+    iget v0, v0, Landroid/graphics/Point;->y:I
+
+    return v0
+
+    :fallback
+    invoke-virtual {p0}, Landroid/view/Display;->getHeight()I
+
+    move-result v0
+
+    return v0
+.end method
+
