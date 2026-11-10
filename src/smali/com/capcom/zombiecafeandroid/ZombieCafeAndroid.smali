@@ -4535,6 +4535,23 @@
     return-void
 .end method
 
+.method public onWindowFocusChanged(Z)V
+    .locals 2
+
+    invoke-super {p0, p1}, Landroid/app/Activity;->onWindowFocusChanged(Z)V
+
+    invoke-virtual {p0}, Lcom/capcom/zombiecafeandroid/ZombieCafeAndroid;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
+
+    if-eqz v0, :end
+
+    invoke-static {v0}, Lcom/capcom/zombiecafeandroid/WindowCompat;->apply(Landroid/view/Window;)V
+
+    :end
+    return-void
+.end method
+
 .method public onCreate(Landroid/os/Bundle;)V
     .locals 6
 

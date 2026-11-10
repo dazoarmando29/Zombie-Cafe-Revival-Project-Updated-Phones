@@ -18,6 +18,33 @@
 
     invoke-virtual {p0, v0}, Landroid/view/Window;->addFlags(I)V
 
+
+    # immersive flags need KitKat+ (safe no-op below that)
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x13
+
+    if-lt v0, v1, :after_immersive
+
+    # immersive edge-to-edge: fill the display-cutout strip (the left gap)
+    # and go behind the nav bar. LAYOUT_STABLE|LAYOUT_HIDE_NAVIGATION|
+    # LAYOUT_FULLSCREEN|HIDE_NAVIGATION|FULLSCREEN|IMMERSIVE_STICKY = 0x1706
+    invoke-virtual {p0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+
+    move-result-object v0
+
+    const v1, 0x1706
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setSystemUiVisibility(I)V
+
+    const/4 v0, -0x1
+
+    const/4 v1, -0x1
+
+    invoke-virtual {p0, v0, v1}, Landroid/view/Window;->setLayout(II)V
+
+
+    :after_immersive
     # LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES = 1, API 27+
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
